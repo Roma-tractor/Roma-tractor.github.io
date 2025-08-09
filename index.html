@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="/style.css">
+    <title>Сайт_РК</title>
+    <script src="/main.js" defer></script>
+</head>
+<body>
+    <header id="head" class="header">
+        <nav class="navbar">
+            <div class="nav__lago">
+                <p class="nav__lago__p1">PK</p>
+                <p class="nav__lago__p2">Сайт находится в недоработанном состаянии</p>
+            </div>
+            <!-- <ul class="nav__menu">
+                <li class="nav__items">
+                    <a href="#section1" class="nav__link">Главная</a>
+                </li>
+                <li class="nav__items">
+                    <a href="#section2" class="nav__link">Маркейтинг</a>
+                </li>
+                <li class="nav__items">
+                    <a href="#section3" class="nav__link">Дизайн</a>
+                </li>
+                <li class="nav__items">
+                    <a href="#section4" class="nav__link">Техника</a>
+                </li>
+            </ul> -->
+            <div class="knopki">
+                <button data-="1" class="nav__link link-active">График</button>
+                <button data-="2" class="nav__link">Кодировка</button>
+                <button data-="3" class="nav__link">canvas</button>
+                <button data-="4" class="nav__link">Озвучка</button>
+                <button data-="5" class="nav__link">Иконнки</button>
+            </div>
+            <div class="hamburger">
+                <span class="span"></span>
+                <span class="span"></span>
+                <span class="span"></span>
+            </div>
+        </nav>
+    </header>
+    <div class="container">
+        <!-- <main> -->
+            <!-- график -->
+            <section class="block block-content--1">
+                <div id="container2">
+                    <h1 class="graph__h1">График функции</h1>
+                    <canvas id="graphCanvas"></canvas>
+                    <div class="controls">
+                        <label class="graph__label" for="functionInput">Функция</label>
+                        <div class="graph__wrap">
+                            <p class="graph__p">y =</p>
+                            <input type="text" id="functionInput" >
+                        </div>    
+                        <!-- value="Math.sin(x)" -->
+                        <button id="drawBtn">Нарисовать график</button>
+                    </div>
+                </div>
+            </section>
+            <!-- график -->
+            <!-- кодированние -->
+            <section class="block block-content--2 hidden">
+                <div class="container3">
+                    <h1>Кодировщик/Декодировщик строк</h1>
+                   
+                    <!-- Секция для кодирования текста в бинарный код -->
+                    <div class="section">
+                        <h2>Кодирование текста</h2>
+                        <label for="inputText">Введите текст для кодирования:</label>
+                        <textarea class="text__cd" id="inputText" rows="4"></textarea>
+                        <button class="but__cd" id="encodeBtn">Закодировать</button>
+                        <label for="encodedOutput">Результат кодирования:</label>
+                        <textarea class="text__cd" id="encodedOutput" rows="4" readonly></textarea>
+                    </div>
+                    
+                    <!-- Секция для декодирования бинарного кода в текст -->
+                    <div class="section">
+                        <h2>Декодирование текста</h2>
+                        <label for="binaryInput">Введите бинарный код для декодирования:</label>
+                        <textarea class="text__cd" id="binaryInput" rows="4"></textarea>
+                        <button class="but__cd" id="decodeBtn">Декодировать</button>
+                        <label for="decodedOutput">Результат декодирования:</label>
+                        <textarea class="text__cd" id="decodedOutput" rows="4" readonly></textarea>
+                    </div>
+                </div>
+            </section>
+            <!-- кодированние -->
+            <!-- канвас -->
+            <section class="block block-content--3 hidden">
+                <h1>Canvas Code Editor</h1>
+                <div class="editor-container">
+                    <textarea id="code-editor" placeholder="Введите ваш код canvas здесь...">
+                    </textarea>
+                    <div id="canvas-container">
+                        <canvas id="myCanvas" width="400" height="300"></canvas>
+                    </div>
+                </div>
+                <button id="run-code">Запустить код</button>
+            </section>
+            <!-- канвас -->
+            <!-- звук -->
+            <section class="block block-content--4 hidden">
+                <div class="container3">
+                    <h1>Текст в речь с записью</h1>
+                    <textarea id="textInput" placeholder="Введите текст..."></textarea>
+                    <div class="button-group">
+                        <button class="bt__zvyk" id="speakBtn">Озвучить</button>
+                        <button class="bt__zvyk" id="stopSpeakBtn" disabled>Остановить озвучку</button>
+                        <button class="bt__zvyk" id="recordBtn" disabled>Записать аудио</button>
+                        <button class="bt__zvyk" id="stopBtn" disabled>Остановить запись</button>
+                        <button class="bt__zvyk" id="downloadBtn" disabled>Скачать WAV</button>
+                    </div>
+                    <audio id="audioPlayer" controls></audio>
+                </div>
+            </section>
+            <!-- звук -->
+            <!-- иконки -->
+            <section class="block block-content--5 hidden">
+                <div class="container4">
+                    <div class="nedoheader">
+                        <h1>Мои иконки</h1>
+                        <button id="createBtn">Создать иконку</button>
+                    </div>
+            
+                    <div class="icons-container" id="iconsContainer">
+                        <!-- Иконки будут добавляться сюда -->
+                    </div>
+                </div>
+                <!-- Модальное окно для создания иконки -->
+                <div id="createModal" class="modal">
+                    <div class="modal-content">
+                        <span class="close">&times;</span>
+                        <h2>Создать новую иконку</h2>
+                        <form id="iconForm">
+                            <div class="form-group">
+                                <label for="iconImage">URL изображения:</label>
+                                <input type="text" id="iconImage" required placeholder="https://example.com/image.png">
+                            </div>
+                            <div class="form-group">
+                                <label for="iconLink">URL ссылки:</label>
+                                <input type="text" id="iconLink" required placeholder="https://example.com">
+                            </div>
+                            <div class="form-group">
+                                <label for="iconText">Подпись:</label>
+                                <input type="text" id="iconText" required placeholder="Моя иконка">
+                            </div>
+                            <div class="actions">
+                                <button type="button" id="cancelBtn">Отмена</button>
+                                <button type="submit">Создать</button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </section>
+            <!-- иконки -->
+        <!-- </main> -->
+    </div>
+</body>
+</html>
